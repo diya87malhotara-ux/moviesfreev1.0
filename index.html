@@ -1,0 +1,734 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CineLinks – Latest Releases</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --surface2: #1a1a26;
+    --border: rgba(255,255,255,0.07);
+    --accent: #e8b34b;
+    --accent2: #e8734b;
+    --text: #f0eee8;
+    --muted: #7a7890;
+    --danger: #e84b4b;
+    --green: #48c878;
+    --blue: #9898e0;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0; opacity: 0.4;
+  }
+
+  /* DISCLAIMER BANNER */
+  .disclaimer-banner {
+    background: linear-gradient(90deg,#1a0f00,#1a1200,#1a0f00);
+    border-bottom: 1px solid rgba(232,179,75,.25);
+    padding: 10px 2rem; text-align: center;
+    font-size: 12px; color: #c8a060; line-height: 1.6;
+    position: relative; z-index: 10;
+  }
+  .disclaimer-banner strong { color: var(--accent); }
+  .disclaimer-banner a { color: var(--accent); text-decoration: underline; }
+
+  /* HEADER */
+  header {
+    position: relative; z-index: 10;
+    padding: 3rem 2rem 2.5rem; text-align: center;
+    border-bottom: 1px solid var(--border);
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(232,179,75,.07) 0%, transparent 70%);
+  }
+  .logo-wrap { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: .5rem; }
+  .logo-icon {
+    width: 44px; height: 44px; background: var(--accent);
+    border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 22px;
+  }
+  header h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(42px,7vw,72px); letter-spacing: .05em;
+    background: linear-gradient(135deg,var(--accent) 0%,var(--accent2) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1;
+  }
+  header p { font-size: 15px; color: var(--muted); margin-top: .5rem; font-weight: 300; }
+  .header-stats { display: flex; gap: 2rem; justify-content: center; margin-top: 1.5rem; flex-wrap: wrap; }
+  .header-stats span { font-size: 12px; color: var(--muted); }
+  .header-stats strong { color: var(--accent); font-weight: 500; }
+
+  /* CONTROLS */
+  .controls {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(10,10,15,.92); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: .9rem 2rem; display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+  }
+  .search-wrap { flex: 1; min-width: 200px; position: relative; }
+  .search-wrap input {
+    width: 100%; background: var(--surface2); border: 1px solid var(--border);
+    color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 14px;
+    padding: 9px 14px 9px 38px; border-radius: 8px; outline: none; transition: border-color .2s;
+  }
+  .search-wrap input:focus { border-color: rgba(232,179,75,.5); }
+  .search-wrap input::placeholder { color: var(--muted); }
+  .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 15px; color: var(--muted); pointer-events: none; }
+  .filters { display: flex; gap: 6px; flex-wrap: wrap; }
+  .filter-btn {
+    background: var(--surface2); border: 1px solid var(--border); color: var(--muted);
+    font-family: 'DM Sans', sans-serif; font-size: 12px; padding: 6px 14px;
+    border-radius: 20px; cursor: pointer; transition: all .15s; white-space: nowrap;
+  }
+  .filter-btn:hover { border-color: rgba(232,179,75,.4); color: var(--text); }
+  .filter-btn.active { background: var(--accent); border-color: var(--accent); color: #0a0a0f; font-weight: 500; }
+
+  /* MAIN */
+  main { max-width: 1200px; margin: 0 auto; padding: 2.5rem 1.5rem 5rem; position: relative; z-index: 1; }
+
+  /* SECTION */
+  .section { margin-bottom: 3.5rem; }
+  .section-header {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 1.25rem; padding-bottom: .75rem;
+    border-bottom: 2px solid rgba(232,179,75,.2);
+  }
+  .section-header h2 { font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: .07em; color: var(--text); }
+  .section-header .cat-icon { font-size: 22px; }
+  .section-header .count {
+    margin-left: auto; font-size: 11px; color: var(--muted);
+    background: var(--surface2); border: 1px solid var(--border); padding: 3px 10px; border-radius: 20px;
+  }
+  .see-all {
+    font-size: 11px; color: var(--accent); text-decoration: none; padding: 3px 10px;
+    border: 1px solid rgba(232,179,75,.25); border-radius: 20px; transition: background .15s;
+  }
+  .see-all:hover { background: rgba(232,179,75,.08); }
+
+  /* MOVIE CARDS GRID - Poster style (2:3) */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+    gap: 14px;
+  }
+
+  /* POSTER CARD */
+  .movie-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; overflow: hidden;
+    transition: border-color .2s, transform .2s, box-shadow .2s;
+    text-decoration: none; display: block; color: inherit;
+    animation: fadeUp .4s ease both;
+  }
+  .movie-card:hover { border-color: rgba(232,179,75,.45); transform: translateY(-4px); box-shadow: 0 14px 40px rgba(0,0,0,.55); }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+
+  .card-thumb {
+    width: 100%; aspect-ratio: 2/3; background: var(--surface2);
+    position: relative; overflow: hidden;
+  }
+  .card-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
+  .movie-card:hover .card-thumb img { transform: scale(1.06); }
+  .card-thumb-placeholder {
+    width: 100%; aspect-ratio: 2/3; background: var(--surface2);
+    display: flex; align-items: center; justify-content: center; font-size: 38px;
+  }
+  .card-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10,10,15,.97) 0%, rgba(10,10,15,.1) 60%, transparent 100%);
+    display: flex; align-items: flex-end; padding: .65rem;
+    opacity: 0; transition: opacity .25s;
+  }
+  .movie-card:hover .card-overlay { opacity: 1; }
+  .overlay-btn {
+    width: 100%; background: var(--accent); color: #0a0a0f;
+    font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 700;
+    padding: 7px 0; border-radius: 6px; text-align: center; letter-spacing: .03em;
+  }
+  .card-info { padding: .6rem .75rem .8rem; }
+  .card-title {
+    font-size: 12px; font-weight: 500; color: var(--text); line-height: 1.4;
+    margin-bottom: 6px;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .card-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+  .tag {
+    font-size: 9px; padding: 2px 6px; border-radius: 3px; font-weight: 600; letter-spacing: .02em;
+  }
+  .tag-hd { background: rgba(232,179,75,.12); color: var(--accent); border: 1px solid rgba(232,179,75,.25); }
+  .tag-new { background: rgba(72,200,120,.12); color: var(--green); border: 1px solid rgba(72,200,120,.28); }
+  .tag-series { background: rgba(120,120,200,.12); color: var(--blue); border: 1px solid rgba(120,120,200,.25); }
+  .tag-free { background: rgba(72,200,120,.12); color: var(--green); border: 1px solid rgba(72,200,120,.28); }
+  .tag-sub { background: rgba(120,120,200,.12); color: var(--blue); border: 1px solid rgba(120,120,200,.25); }
+
+  /* EXTRAS — old CineLinks cards (wider, landscape thumb) */
+  .extras-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+  }
+  .extras-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; overflow: hidden;
+    transition: border-color .2s, transform .2s;
+    animation: fadeUp .4s ease both;
+  }
+  .extras-card:hover { border-color: rgba(232,179,75,.35); transform: translateY(-2px); }
+  .extras-thumb {
+    width: 100%; height: 140px; background: var(--surface2);
+    display: flex; align-items: center; justify-content: center; font-size: 40px;
+    border-bottom: 1px solid var(--border); position: relative; overflow: hidden;
+  }
+  .extras-thumb::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to bottom,transparent 50%,rgba(18,18,26,.8) 100%);
+  }
+  .extras-body { padding: 1rem; }
+  .extras-title { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 4px; line-height: 1.4; }
+  .extras-meta { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; flex-wrap: wrap; }
+  .extras-badge { font-size: 10px; padding: 2px 8px; border-radius: 4px; font-weight: 500; }
+  .badge-free { background: rgba(72,200,120,.15); color: var(--green); border: 1px solid rgba(72,200,120,.3); }
+  .badge-hd { background: rgba(232,179,75,.12); color: var(--accent); border: 1px solid rgba(232,179,75,.25); }
+  .badge-sub { background: rgba(120,120,200,.12); color: var(--blue); border: 1px solid rgba(120,120,200,.25); }
+  .badge-genre { font-size: 10px; color: var(--muted); padding: 2px 8px; background: var(--surface2); border: 1px solid var(--border); border-radius: 4px; }
+  .extras-desc { font-size: 12px; color: var(--muted); line-height: 1.5; margin-bottom: 12px; }
+  .extras-footer { display: flex; gap: 8px; align-items: center; }
+  .watch-btn {
+    flex: 1; background: var(--accent); border: none; color: #0a0a0f;
+    font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500;
+    padding: 8px 14px; border-radius: 7px; cursor: pointer; text-align: center;
+    text-decoration: none; display: block; transition: opacity .15s;
+  }
+  .watch-btn:hover { opacity: .85; }
+  .contributed-by { font-size: 10px; color: var(--muted); margin-top: 8px; }
+
+  /* HIDDEN */
+  .section[data-cat].hidden { display: none; }
+  .no-results { text-align: center; padding: 4rem 2rem; color: var(--muted); font-size: 14px; display: none; }
+  .no-results.visible { display: block; }
+
+  footer {
+    text-align: center; padding: 2rem; border-top: 1px solid var(--border);
+    font-size: 12px; color: var(--muted); position: relative; z-index: 1;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  @media(max-width:600px){
+    header { padding: 2rem 1rem 1.5rem; }
+    .controls { padding: .75rem 1rem; }
+    main { padding: 1.5rem 1rem 4rem; }
+    .cards-grid { grid-template-columns: repeat(auto-fill, minmax(130px,1fr)); gap: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="disclaimer-banner">
+  <strong>Disclaimer:</strong> CineLinks indexes publicly listed content from third-party sources. We do not host, upload, or own any media. All trademarks belong to their respective owners.
+  For removal requests, <a href="mailto:contact@cinelinks.example.com">contact us</a>.
+</div>
+
+<header>
+  <div class="logo-wrap">
+    <div class="logo-icon">🎬</div>
+  </div>
+  <h1>CineLinks</h1>
+  <p>Latest Releases – Movies, Web Series & More</p>
+  <div class="header-stats">
+    <span><strong>50+</strong> titles listed</span>
+    <span><strong>6</strong> categories</span>
+    <span>Updated <strong>today</strong></span>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="search-input" placeholder="Search movies, series, genres…" oninput="filterAll()">
+  </div>
+  <div class="filters">
+    <button class="filter-btn active" onclick="setTab('all')">All</button>
+    <button class="filter-btn" onclick="setTab('bollywood')">Bollywood</button>
+    <button class="filter-btn" onclick="setTab('hollywood')">Hollywood</button>
+    <button class="filter-btn" onclick="setTab('south')">South Hindi</button>
+    <button class="filter-btn" onclick="setTab('webseries')">Web Series</button>
+    <button class="filter-btn" onclick="setTab('hindi-dubbed')">Hindi Dubbed</button>
+    <button class="filter-btn" onclick="setTab('extras')">Extras</button>
+  </div>
+</div>
+
+<main>
+
+  <!-- ═══════════════ BOLLYWOOD ═══════════════ -->
+  <div class="section" data-cat="bollywood">
+    <div class="section-header">
+      <span class="cat-icon">🎭</span>
+      <h2>Bollywood</h2>
+      <a class="see-all" href="https://new6.hdhub4u.fo/category/bollywood-movies/" target="_blank" rel="noopener">See all →</a>
+      <span class="count">8 titles</span>
+    </div>
+    <div class="cards-grid">
+
+      <a class="movie-card" href="https://new6.hdhub4u.fo/nukkad-naatak-2026-hindi-webrip-full-movie/" target="_blank" rel="noopener">
+        <div class="card-thumb"><img src="https://image.tmdb.org/t/p/w342/ouT4jOENHVyQ1tvrVK78CP9CBoq.jpg" alt="Nukkad Naatak" loading="lazy"><div class="card-overlay"><div class="overlay-btn">▶ Watch / Download</div></div></div>
+        <div class="card-info"><div class="card-title">Nukkad Naatak (2026)</div><div class="card-tags"><span class="tag tag-hd">4K</span><span class="tag tag-new">NEW</span></div></div>
+      </a>
+
+      <a class="movie-card" href="https://new6.hdhub4u.fo/bhooth-bangla-2026-hindi-hdts-full-movie/" target="_blank" rel="noopener">
+        <div class="card-thumb"><img src="https://image.tmdb.org/t/p/w342/ArIS4vwUxdhm3j7tsTHmffdfU8W.jpg" alt="Bhooth Bangla" loading="lazy"><div class="card-overlay"><div class="overlay-btn">▶ Watch / Download</div></div></div>
+        <div class="card-info"><div class="card-title">Bhooth Bangla (2026)</div><div class="card-tags"><span class="tag tag-hd">HD</span><span class="tag tag-new">NEW</span></div></div>
+      </a>
+
+      <a class="movie-card" href="https://new6.hdhub4u.fo/do-deewane-seher-mein-2026-webrip-hindi-full-movie/" target="_blank" rel="noopener">
+        <div class="card-thumb"><img src="https://image.tmdb.org/t/p/w342/p8yPjT9NAH87oD9TedclRaAW7RY.jpg" alt="Do Deewane Seher Mein" loading="lazy"><div class="card-overlay"><div class="overlay-btn">▶ Watch / Download</div></div></div>
+        <div class="card-info"><div class="card-title">Do Deewane Seher Mein (2026)</div><div class="card-tags"><span class="tag tag-hd">4K</span><span class="tag tag-new">NEW</span></div></div>
+      </a>
+
+      <a class="movie-card" href="https://new6.hdhub4u.fo/assi-2026-webrip-hindi-full-movie/" target="_blank" rel="noopener">
+        <div class="card-thumb"><img src="https://image.tmdb.org/t/p/w342/wBs2SZKKaYZJDmq01maIjdZwUT0.jpg" alt="Assi" loading="lazy"><div class="card-overlay"><div class="overlay-btn">▶ Watch / Download</div></div></div>
+        <div class="card-info"><div class="card-title">Assi (2026)</div><div class="card-tags"><span class="tag tag-hd">4K</span><span class="tag tag-new">NEW</span></div></div>
+      </a>
+
+      <a class="movie-card" href="https://new6.hdhub4u.fo/agra-2025-webrip-hindi-full-movie/" target="_blank" rel="noopener">
+        <div class="card-thumb"><img src="https://image.tmdb.org/t/p/w342/biX8D3kSh4HuZzf1r0ynRgaEJte.jpg" alt="Agra" loading="lazy"><div class="card-overlay"><div class="overlay-btn">▶ Watch / Download</div></div></div>
+        <div class="card-info"><div class="card-title">Agra (2025)</div><div class="card-tags"><span class="tag tag-hd">HD</span><span class="tag tag-new">NEW</span></div></div>
+      </a>
+
+      <a class="movie-card" href="https://new6.hdhub4u.fo/matka-king-season-1-webrip-hindi-full-series/" target="_blank" rel="noopener">
+        <div class="card-thumb"><img src="https://image.tmdb.org/t/p/w342/rxrNudwWK4yNICIvOaKbH71cdAg.jpg" alt="Matka King" loading="lazy"><div class="card-overlay"><div class="overlay-btn">▶ Watch / Download</div></div></div>
+        <div class="card-info"><div class="card-title">Matka King (Season 1)</div><div class="card-tags"><span class="tag tag-hd">4K</span><span class="tag tag-series">Prime</span></div></div>
+      </a>
+
+      <a class="movie-card" href="https://new6.hdhub4u.fo/toaster-2026-hindi-webrip-full-movie/" target="_blank" rel="noopener">
+        <div class="card-thumb"><img src="https://image.tmdb.org/t/p/w342/2bbiHdMr3ibvJBGXaeq7RoFc6rK.jpg" alt="Toaster" loading="lazy"><div class="card-overlay"><div class="overlay-btn">▶ Watch / Download</div></div></div>
+        <div class="card-info"><div class="card-title">Toaster (2026)</div><div class="card-tags"><span class="tag tag-hd">4K</span><span class="tag tag-new">NEW</span></div></div>
+      </a>
+
+      <a class="movie-card" href="https://new6.hdhub4u.fo/dacoit-2026-hindi-line-v2-hdtc-full-movie/" target="_blank" rel="noopener">
+        <div class="card-thumb"><img src="https://image.tmdb.org/t/p/w342/sKebwp4EmvY6Q5NCJR6aptqIzJs.jpg" alt="Dacoit" loading="lazy"><div class="card-overlay"><div class="overlay-btn">▶ Watch / Download</div></div></div>
+        <div class="card-info"><div class="card-title">Dacoit (2026)</div><div class="card-tags"><span class="tag tag-hd">HD</span><span class="tag tag-new">NEW</span></div></div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════ HOLLYWOOD ═══════════════ -->
+  <div class="section" data-cat="hollywood">
+    <div class="section-header">
+      <span class="cat-icon">🏆</span>
+      <h2>Hollywood</h2>
+      <a class="see-all" href="https://new6.hdhub4u.fo/category/hollywood-movies/" target="_blank" rel="noopener">See all →</a>
+      <span class="count">9 titles</span>
+    </div>
+    <div class="cards-grid">
+
+      <a class="movie-card" href="https://new6.hdhub4u.fo/apex-2026-hindi-webrip-full-movie/" target="_blank" rel="noopener">
+        <div class="card-thumb"><img src="https://image.tmdb.org/t/p/w342/5TGSFX6dxYfM2balJrFoSVB42Nv.jpg" alt="Apex" loading="lazy"><div class="card-overlay"><div class="overlay-btn">▶ Watch / Download</div></div></div>
+        <div class="card-info"><div class="card-title">Apex (2026)</div><div class="card-tags"><span class="tag tag-hd">4K</span><span class="tag tag-new">NEW</span></div></div>
+      </a>
+
+      <a class="movie-card" href="https://new6.hdhub4u.fo/michael-2026-english-line-hdtc-full-movie/" target="_blank" rel="noopener">
+        <div class="card-thumb"><img src="https://image.tmdb.org/t/p/w342/3Qud19bBUrrJAzy0Ilm8gRJlJXP.jpg" alt="Michael" loading="lazy"><div class="card-overlay"><div class="overlay-btn">▶ Watch / Download</div></div></div>
+        <div class="card-info"><div class="card-title">Michael (2026)</div><div class="card-tags"><span class="tag tag-hd">HD</span><span class="tag tag-new">NEW</span></div></div>
+      </a>
+
+      <a class="movie-card" href="https://new6.hdhub4u.fo/greenland-2-migration-2026-hindi-bluray-full-movie/" target="_blank" rel="noopener">
+        <div class="card-thumb"><img src="https://image.tmdb.org/t/p/w342/dtPwBZjzqTaObjG4fKStRkBq1uu.jpg" alt="Greenland 2" loading="lazy"><div class="card-overlay"><div class="overlay-btn">▶ Watch / Download</div></div></div>
+        <div class="card-info"><div class="card-title">Greenland 2: Migration (2026)</div><div class="card-tags"><span class="tag tag-hd">BluRay</span><span class="tag tag-new">NEW</span></div></div>
+      </a>
+
+      <a class="movie-card" href="https://new6.hdhub4u.fo/vengeance-2026-hindi-webrip-full-movie/" target="_blank" rel="noopener">
+        <div class="card-thumb"><img src="https://image.tmdb.org/t/p/w342/ygWXPL0RS91JyJPNOfK34eV3bRE.jpg" alt="Vengeance" loading="lazy"><div class="card-overlay"><div class="overlay-btn">▶ Watch / Download</div></div></div>
+        <div class="card-info"><div class="card-title">Vengeance (2026)</div><div class="card-tags"><span class="tag tag-hd">4K</span><span class="tag tag-new">NEW</span></div></div>
+      </a>
+
+      <a class="movie-card" href="https://new6.hdhub4u.fo/180-2026-hindi-webrip-full-movie/" target="_blank" rel="noopener">
+        <div class="card-thumb"><img src="https://image.tmdb.org/t/p/w342/pzB14bHFzTpmbdWmYaSXXY5iCRy.jpg" alt="180" loading="lazy"><div class="card-overlay"><div class="overlay-btn">▶ Watch / Download</div></div></div>
+        <div class="card-info"><div class="card-title">180 (2026)</div><div class="card-tags"><span class="tag tag-hd">4K</span><span class="tag tag-new">NEW</span></div></div>
+      </a>
+
+      <a class="movie-card" href="https://new6.hdhub4u.fo/the-secret-agent-2025-hindi-webrip-full-movie/" target="_blank" rel="noopener">
+        <div class="card-thumb"><img src="https://image.tmdb.org/t/p/w342/iLE2YOmeboeTDC7GlOp1dzh1VFo.jpg" alt="The Secret Agent" loading="lazy"><div class="card-overlay"><div class="overlay-btn">▶ Watch / Download</div></div></div>
+        <div class="card-info"><div class="card-title">The Secret Agent (2025)</div><div class="card-tags"><span class="tag tag-hd">4K</span><span class="tag tag-new">NEW</span></div></div>
+      </a>
+
+      <a class="movie-card" href="https://new6.hdhub4u.fo/wardriver-2026-hindi-webrip-full-movie/" target="_blank" rel="noopener">
+        <div class="card-thumb"><img src="https://image.tmdb.org/t/p/w342/ipTXhWCJgeg5RN0CpmFZYDzOzQi.jpg" alt="Wardriver" loading="lazy"><div class="card-overlay"><div class="overlay-btn">▶ Watch / Download</div></div></div>
+        <div class="card-info"><div class="card-title">Wardriver (2026)</div><div class="card-tags"><span class="tag tag-hd">4K</span><span class="tag tag-new">NEW</span></div></div>
+      </a>
+
+      <a class="movie-card" href="https://new6.hdhub4u.fo/reminders-of-him-2026-hindi-webrip-full-movie/" target="_blank" rel="noopener">
+        <div class="card-thumb"><img src="https://image.tmdb.org/t/p/w342/7L6rceYgzQ0NeHD7PRDNrRoQ291.jpg" alt="Reminders of Him" loading="lazy"><div class="card-overlay"><div class="overlay-btn">▶ Watch / Download</div></div></div>
+        <div class="card-info"><div class="card-title">Reminders of Him (2026)</div><div class="card-tags"><span class="tag tag-hd">4K</span><span class="tag tag-new">NEW</span></div></div>
+      </a>
+
+      <a class="movie-card" href="https://new6.hdhub4u.fo/balls-up-2026-hindi-webrip-full-movie/" target="_blank" rel="noopener">
+        <div class="card-thumb"><img src="https://image.tmdb.org/t/p/w342/xwvJ3WzdJ1OCuDoY8LAxBUlQyig.jpg" alt="Balls Up" loading="lazy"><div class="card-overlay"><div class="overlay-btn">▶ Watch / Download</div></div></div>
+        <div class="card-info"><div class="card-title">Balls Up (2026)</div><div class="card-tags"><span class="tag tag-hd">4K</span><span class="tag tag-new">NEW</span></div></div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════ SOUTH HINDI ═══════════════ -->
+  <div class="section" data-cat="south">
+    <div class="section-header">
+      <span class="cat-icon">🌴</span>
+      <h2>South Hindi</h2>
+      <a class="see-all" href="https://new6.hdhub4u.fo/category/south-hindi-movies/" target="_blank" rel="noopener">See all →</a>
+      <span class="count">8 titles</span>
+    </div>
+    <div class="cards-grid">
+
+      <a class="movie-card" href="https://new6.hdhub4u.fo/ustaad-bhagat-singh-2026-hindi-webrip-full-movie/" target="_blank" rel="noopener">
+        <div class="card-thumb"><img src="https://image.tmdb.org/t/p/w342/8n4ypYQWztEXlR8JxD0fctdKwfC.jpg" alt="Ustaad Bhagat Singh" loading="lazy"><div class="card-overlay"><div class="overlay-btn">▶ Watch / Download</div></div></div>
+        <div class="card-info"><div class="card-title">Ustaad Bhagat Singh (2026)</div><div class="card-tags"><span class="tag tag-hd">4K</span><span class="tag tag-new">NEW</span></div></div>
+      </a>
+
+      <a class="movie-card" href="https://new6.hdhub4u.fo/youth-2026-hindi-webrip-full-movie/" target="_blank" rel="noopener">
+        <div class="card-thumb"><img src="https://image.tmdb.org/t/p/w342/hUUBanUbnjhhVwz0Iy6R0D1iXjW.jpg" alt="Youth" loading="lazy"><div class="card-overlay"><div class="overlay-btn">▶ Watch / Download</div></div></div>
+        <div class="card-info"><div class="card-title">Youth (2026)</div><div class="card-tags"><span class="tag tag-hd">4K</span><span class="tag tag-new">NEW</span></div></div>
+      </a>
+
+      <a class="movie-card" href="https://new6.hdhub4u.fo/prathichaya-2026-hindi-webrip-full-movie/" target="_blank" rel="noopener">
+        <div class="card-thumb"><img src="https://image.tmdb.org/t/p/w342/o69YKFd5WSwX1f9PBG47QfcGzX4.jpg" alt="Prathichaya" loading="lazy"><div class="card-overlay"><div class="overlay-btn">▶ Watch / Download</div></div></div>
+        <div class="card-info"><div class="card-title">Prathichaya (2026)</div><div class="card-tags"><span class="tag tag-hd">4K</span><span class="tag tag-new">NEW</span></div></div>
+      </a>
+
+      <a class="movie-card" href="https://new6.hdhub4u.fo/nee-forever-2026-hindi-webrip-full-movie/" target="_blank" rel="noopener">
+        <div class="card-thumb"><img src="https://image.tmdb.org/t/p/w342/qEYp2LgileilGofZVVLL8Juuh2G.jpg" alt="Nee Forever" loading="lazy"><div class="card-overlay"><div class="overlay-btn">▶ Watch / Download</div></div></div>
+        <div class="card-info"><div class="card-title">Nee Forever (2026)</div><div class="card-tags"><span class="tag tag-hd">4K</span><span class="tag tag-new">NEW</span></div></div>
+      </a>
+
+      <a class="movie-card" href="https://new6.hdhub4u.fo/pallichattambi-2026-hindi-hdtc-full-movie/" target="_blank" rel="noopener">
+        <div class="card-thumb"><img src="https://catimages.org/images/2026/04/19/Pallichattambi-2026-HDHub4u.Ms.jpg" alt="Pallichattambi" loading="lazy"><div class="card-overlay"><div class="overlay-btn">▶ Watch / Download</div></div></div>
+        <div class="card-info"><div class="card-title">Pallichattambi (2026)</div><div class="card-tags"><span class="tag tag-hd">HD</span><span class="tag tag-new">NEW</span></div></div>
+      </a>
+
+      <a class="movie-card" href="https://new6.hdhub4u.fo/badass-ravikumar-2025-hindi-webrip-full-movie/" target="_blank" rel="noopener">
+        <div class="card-thumb"><img src="https://image.tmdb.org/t/p/w342/sPPFrcoEbd1fLsvM2cpFByrPB1e.jpg" alt="Badass RaviKumar" loading="lazy"><div class="card-overlay"><div class="overlay-btn">▶ Watch / Download</div></div></div>
+        <div class="card-info"><div class="card-title">Badass RaviKumar (2025)</div><div class="card-tags"><span class="tag tag-hd">HD</span><span class="tag tag-new">NEW</span></div></div>
+      </a>
+
+      <a class="movie-card" href="https://new6.hdhub4u.fo/valathu-vashathe-kallan-2026-webrip-hindi-full-movie/" target="_blank" rel="noopener">
+        <div class="card-thumb"><img src="https://image.tmdb.org/t/p/w342/uACEmeokX7MRgxzj8n427OcN8HK.jpg" alt="Valathu Vashathe Kallan" loading="lazy"><div class="card-overlay"><div class="overlay-btn">▶ Watch / Download</div></div></div>
+        <div class="card-info"><div class="card-title">Valathu Vashathe Kallan (2026)</div><div class="card-tags"><span class="tag tag-hd">4K</span><span class="tag tag-new">NEW</span></div></div>
+      </a>
+
+      <a class="movie-card" href="https://new6.hdhub4u.fo/suyodhana-2026-webrip-hindi-full-movie/" target="_blank" rel="noopener">
+        <div class="card-thumb"><img src="https://image.tmdb.org/t/p/w342/s56x3fGTN6J1jbBMBDnLY7t4iyU.jpg" alt="Suyodhana" loading="lazy"><div class="card-overlay"><div class="overlay-btn">▶ Watch / Download</div></div></div>
+        <div class="card-info"><div class="card-title">Suyodhana (2026)</div><div class="card-tags"><span class="tag tag-hd">HD</span><span class="tag tag-new">NEW</span></div></div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════ WEB SERIES ═══════════════ -->
+  <div class="section" data-cat="webseries">
+    <div class="section-header">
+      <span class="cat-icon">📺</span>
+      <h2>Web Series</h2>
+      <a class="see-all" href="https://new6.hdhub4u.fo/category/web-series/" target="_blank" rel="noopener">See all →</a>
+      <span class="count">8 titles</span>
+    </div>
+    <div class="cards-grid">
+
+      <a class="movie-card" href="https://new6.hdhub4u.fo/absolute-value-of-romance-season-1-webrip-hindi-full-series/" target="_blank" rel="noopener">
+        <div class="card-thumb"><img src="https://image.tmdb.org/t/p/w342/wY4rhPE90jJ4bp1JZOFY0MeRJQX.jpg" alt="Absolute Value of Romance" loading="lazy"><div class="card-overlay"><div class="overlay-btn">▶ Watch / Download</div></div></div>
+        <div class="card-info"><div class="card-title">Absolute Value of Romance S1</div><div class="card-tags"><span class="tag tag-hd">4K</span><span class="tag tag-series">Prime</span></div></div>
+      </a>
+
+      <a class="movie-card" href="https://new6.hdhub4u.fo/the-boys-season-5-hindi-webrip-all-episodes/" target="_blank" rel="noopener">
+        <div class="card-thumb"><img src="https://image.tmdb.org/t/p/w342/in1R2dDc421JxsoRWaIIAqVI2KE.jpg" alt="The Boys S5" loading="lazy"><div class="card-overlay"><div class="overlay-btn">▶ Watch / Download</div></div></div>
+        <div class="card-info"><div class="card-title">The Boys (Season 5)</div><div class="card-tags"><span class="tag tag-hd">4K</span><span class="tag tag-series">Prime</span></div></div>
+      </a>
+
+      <a class="movie-card" href="https://new6.hdhub4u.fo/daredevil-born-again-season-2-hindi-webrip-all-episodes/" target="_blank" rel="noopener">
+        <div class="card-thumb"><img src="https://image.tmdb.org/t/p/w342/xDUoAsU8lQHOOoRkFiBuarmACDN.jpg" alt="Daredevil Born Again S2" loading="lazy"><div class="card-overlay"><div class="overlay-btn">▶ Watch / Download</div></div></div>
+        <div class="card-info"><div class="card-title">Daredevil: Born Again S2</div><div class="card-tags"><span class="tag tag-hd">4K</span><span class="tag tag-series">Disney+</span></div></div>
+      </a>
+
+      <a class="movie-card" href="https://new6.hdhub4u.fo/from-season-4-hindi-webrip-all-episodes/" target="_blank" rel="noopener">
+        <div class="card-thumb"><img src="https://image.tmdb.org/t/p/w342/ltlz5IHLpaXQStXGmMbehfnIskZ.jpg" alt="FROM S4" loading="lazy"><div class="card-overlay"><div class="overlay-btn">▶ Watch / Download</div></div></div>
+        <div class="card-info"><div class="card-title">FROM (Season 4)</div><div class="card-tags"><span class="tag tag-hd">4K</span><span class="tag tag-series">Prime</span></div></div>
+      </a>
+
+      <a class="movie-card" href="https://new6.hdhub4u.fo/santita-season-1-webrip-hindi-full-series/" target="_blank" rel="noopener">
+        <div class="card-thumb"><img src="https://image.tmdb.org/t/p/w342/v3kDHO5LFIvzqmOYNDPzwXnfMyq.jpg" alt="Santita" loading="lazy"><div class="card-overlay"><div class="overlay-btn">▶ Watch / Download</div></div></div>
+        <div class="card-info"><div class="card-title">Santita (Season 1)</div><div class="card-tags"><span class="tag tag-hd">HD</span><span class="tag tag-series">Netflix</span></div></div>
+      </a>
+
+      <a class="movie-card" href="https://new6.hdhub4u.fo/unchosen-season-1-webrip-hindi-full-series/" target="_blank" rel="noopener">
+        <div class="card-thumb"><img src="https://image.tmdb.org/t/p/w342/oVl01a7R8rfmWrolWtrlPXYQqzj.jpg" alt="Unchosen S1" loading="lazy"><div class="card-overlay"><div class="overlay-btn">▶ Watch / Download</div></div></div>
+        <div class="card-info"><div class="card-title">Unchosen (Season 1)</div><div class="card-tags"><span class="tag tag-hd">HD</span><span class="tag tag-series">Netflix</span></div></div>
+      </a>
+
+      <a class="movie-card" href="https://new6.hdhub4u.fo/the-pitt-season-2-webrip-hindi-full-series/" target="_blank" rel="noopener">
+        <div class="card-thumb"><img src="https://image.tmdb.org/t/p/w342/yfaIbd8dqaafUKYaXMnQokpyAkd.jpg" alt="The Pitt S2" loading="lazy"><div class="card-overlay"><div class="overlay-btn">▶ Watch / Download</div></div></div>
+        <div class="card-info"><div class="card-title">The Pitt (Season 2)</div><div class="card-tags"><span class="tag tag-hd">4K</span><span class="tag tag-series">HBO</span></div></div>
+      </a>
+
+      <a class="movie-card" href="https://new6.hdhub4u.fo/the-hunting-party-season-2-webrip-hindi-full-series/" target="_blank" rel="noopener">
+        <div class="card-thumb"><img src="https://image.tmdb.org/t/p/w342/1VU2mDbPnmHGaSpxxkVvaA2FVNG.jpg" alt="The Hunting Party S2" loading="lazy"><div class="card-overlay"><div class="overlay-btn">▶ Watch / Download</div></div></div>
+        <div class="card-info"><div class="card-title">The Hunting Party S2</div><div class="card-tags"><span class="tag tag-hd">HD</span><span class="tag tag-series">Hotstar</span></div></div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════ HINDI DUBBED ═══════════════ -->
+  <div class="section" data-cat="hindi-dubbed">
+    <div class="section-header">
+      <span class="cat-icon">🎙️</span>
+      <h2>Hindi Dubbed</h2>
+      <a class="see-all" href="https://new6.hdhub4u.fo/category/hindi-dubbed/" target="_blank" rel="noopener">See all →</a>
+      <span class="count">6 titles</span>
+    </div>
+    <div class="cards-grid">
+
+      <a class="movie-card" href="https://new6.hdhub4u.fo/sambhavam-adhyayam-onnu-2026-hindi-webrip-full-movie/" target="_blank" rel="noopener">
+        <div class="card-thumb"><img src="https://image.tmdb.org/t/p/w342/oPcv2FhyCijAT1Kf0YerszsxYIf.jpg" alt="Sambhavam Adhyayam Onnu" loading="lazy"><div class="card-overlay"><div class="overlay-btn">▶ Watch / Download</div></div></div>
+        <div class="card-info"><div class="card-title">Sambhavam Adhyayam Onnu (2026)</div><div class="card-tags"><span class="tag tag-hd">4K</span><span class="tag tag-new">NEW</span></div></div>
+      </a>
+
+      <a class="movie-card" href="https://new6.hdhub4u.fo/suryapet-junction-2025-webrip-hindi-full-movie/" target="_blank" rel="noopener">
+        <div class="card-thumb"><img src="https://image.tmdb.org/t/p/w342/sjswv9mQvvETJdtRHKakEIPav8Y.jpg" alt="Suryapet Junction" loading="lazy"><div class="card-overlay"><div class="overlay-btn">▶ Watch / Download</div></div></div>
+        <div class="card-info"><div class="card-title">Suryapet Junction (2025)</div><div class="card-tags"><span class="tag tag-hd">HD</span><span class="tag tag-new">NEW</span></div></div>
+      </a>
+
+      <a class="movie-card" href="https://new6.hdhub4u.fo/noise-2024-hindi-webrip-full-movie/" target="_blank" rel="noopener">
+        <div class="card-thumb"><img src="https://image.tmdb.org/t/p/w342/uU3NXe7QqjJNxVpYPdz8dscFWlj.jpg" alt="Noise" loading="lazy"><div class="card-overlay"><div class="overlay-btn">▶ Watch / Download</div></div></div>
+        <div class="card-info"><div class="card-title">Noise (2024)</div><div class="card-tags"><span class="tag tag-hd">HD</span><span class="tag tag-new">NEW</span></div></div>
+      </a>
+
+      <a class="movie-card" href="https://new6.hdhub4u.fo/the-call-2020-bluray-hindi-full-movie/" target="_blank" rel="noopener">
+        <div class="card-thumb"><img src="https://image.tmdb.org/t/p/w342/iKmykghTmvQj6zum79TsdUL5mPF.jpg" alt="The Call" loading="lazy"><div class="card-overlay"><div class="overlay-btn">▶ Watch / Download</div></div></div>
+        <div class="card-info"><div class="card-title">The Call (2020)</div><div class="card-tags"><span class="tag tag-hd">BluRay</span></div></div>
+      </a>
+
+      <a class="movie-card" href="https://new6.hdhub4u.fo/wwe-wrestlemania-42-sunday-2026-webrip-hindi-full-movie/" target="_blank" rel="noopener">
+        <div class="card-thumb"><img src="https://image.tmdb.org/t/p/w342/1wA1uEoVY9QL2JGhNSGecue8euP.jpg" alt="WrestleMania 42 Sunday" loading="lazy"><div class="card-overlay"><div class="overlay-btn">▶ Watch / Download</div></div></div>
+        <div class="card-info"><div class="card-title">WrestleMania 42 Sunday (2026)</div><div class="card-tags"><span class="tag tag-hd">HD</span><span class="tag tag-new">NEW</span></div></div>
+      </a>
+
+      <a class="movie-card" href="https://new6.hdhub4u.fo/wwe-wrestlemania-42-saturday-2026-webrip-hindi-full-event/" target="_blank" rel="noopener">
+        <div class="card-thumb"><img src="https://image.tmdb.org/t/p/w342/axfOsqQbc7Uj09JQ82kMnNB8yWO.jpg" alt="WrestleMania 42 Saturday" loading="lazy"><div class="card-overlay"><div class="overlay-btn">▶ Watch / Download</div></div></div>
+        <div class="card-info"><div class="card-title">WrestleMania 42 Saturday (2026)</div><div class="card-tags"><span class="tag tag-hd">HD</span><span class="tag tag-new">NEW</span></div></div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════ EXTRAS (original CineLinks content) ═══════════════ -->
+  <div class="section" data-cat="extras">
+    <div class="section-header">
+      <span class="cat-icon">⭐</span>
+      <h2>Extras – Free Classics</h2>
+      <span class="count">13 titles</span>
+    </div>
+    <div class="extras-grid">
+
+      <div class="extras-card">
+        <div class="extras-thumb">🎭</div>
+        <div class="extras-body">
+          <div class="extras-title">Sholay (1975)</div>
+          <div class="extras-meta"><span class="extras-badge badge-free">FREE</span><span class="extras-badge badge-hd">HD</span><span class="extras-badge badge-sub">Subtitles</span><span class="extras-badge badge-genre">Action</span></div>
+          <div class="extras-desc">The iconic Bollywood classic about two outlaws hired to capture a bandit terrorizing a village.</div>
+          <div class="extras-footer"><a class="watch-btn" href="https://www.youtube.com/watch?v=zYH5qMDsTwk" target="_blank" rel="noopener">▶ Watch free</a></div>
+          <div class="contributed-by">Shared by @classic_cinema</div>
+        </div>
+      </div>
+
+      <div class="extras-card">
+        <div class="extras-thumb">🎭</div>
+        <div class="extras-body">
+          <div class="extras-title">Dil Chahta Hai (2001)</div>
+          <div class="extras-meta"><span class="extras-badge badge-free">FREE</span><span class="extras-badge badge-hd">HD</span><span class="extras-badge badge-genre">Comedy / Drama</span></div>
+          <div class="extras-desc">Three friends navigate life, love, and friendship after college in this landmark coming-of-age film.</div>
+          <div class="extras-footer"><a class="watch-btn" href="https://www.youtube.com/watch?v=NcHsJBUMRJc" target="_blank" rel="noopener">▶ Watch free</a></div>
+          <div class="contributed-by">Shared by @bollywood_fan</div>
+        </div>
+      </div>
+
+      <div class="extras-card">
+        <div class="extras-thumb">🎭</div>
+        <div class="extras-body">
+          <div class="extras-title">Lagaan (2001)</div>
+          <div class="extras-meta"><span class="extras-badge badge-free">FREE</span><span class="extras-badge badge-hd">HD</span><span class="extras-badge badge-sub">Subtitles</span><span class="extras-badge badge-genre">Drama / Sports</span></div>
+          <div class="extras-desc">Villagers in colonial India challenge British officers to a game of cricket to avoid paying taxes.</div>
+          <div class="extras-footer"><a class="watch-btn" href="https://www.youtube.com/watch?v=4zzdvUEBZq8" target="_blank" rel="noopener">▶ Watch free</a></div>
+          <div class="contributed-by">Shared by @cinephile99</div>
+        </div>
+      </div>
+
+      <div class="extras-card">
+        <div class="extras-thumb">🎭</div>
+        <div class="extras-body">
+          <div class="extras-title">Mughal-E-Azam (Colorized)</div>
+          <div class="extras-meta"><span class="extras-badge badge-free">FREE</span><span class="extras-badge badge-hd">HD</span><span class="extras-badge badge-genre">Historical / Drama</span></div>
+          <div class="extras-desc">The epic tale of Prince Salim and the court dancer Anarkali set in the Mughal empire.</div>
+          <div class="extras-footer"><a class="watch-btn" href="https://www.youtube.com/watch?v=hs5y_nkiSeA" target="_blank" rel="noopener">▶ Watch free</a></div>
+          <div class="contributed-by">Shared by @heritage_films</div>
+        </div>
+      </div>
+
+      <div class="extras-card">
+        <div class="extras-thumb">🏆</div>
+        <div class="extras-body">
+          <div class="extras-title">Metropolis (1927)</div>
+          <div class="extras-meta"><span class="extras-badge badge-free">FREE</span><span class="extras-badge badge-hd">HD</span><span class="extras-badge badge-sub">Subtitles</span><span class="extras-badge badge-genre">Sci-Fi / Classic</span></div>
+          <div class="extras-desc">Fritz Lang's landmark silent sci-fi film about a futuristic city sharply divided between workers and rulers.</div>
+          <div class="extras-footer"><a class="watch-btn" href="https://www.youtube.com/watch?v=4m-8iFBGuiA" target="_blank" rel="noopener">▶ Watch free</a></div>
+          <div class="contributed-by">Shared by @silent_era</div>
+        </div>
+      </div>
+
+      <div class="extras-card">
+        <div class="extras-thumb">🏆</div>
+        <div class="extras-body">
+          <div class="extras-title">Nosferatu (1922)</div>
+          <div class="extras-meta"><span class="extras-badge badge-free">FREE</span><span class="extras-badge badge-sub">Subtitles</span><span class="extras-badge badge-genre">Horror / Classic</span></div>
+          <div class="extras-desc">One of cinema's first horror films — an unauthorized adaptation of Bram Stoker's Dracula.</div>
+          <div class="extras-footer"><a class="watch-btn" href="https://www.youtube.com/watch?v=3DIBVJXFCoA" target="_blank" rel="noopener">▶ Watch free</a></div>
+          <div class="contributed-by">Shared by @horror_archive</div>
+        </div>
+      </div>
+
+      <div class="extras-card">
+        <div class="extras-thumb">🏆</div>
+        <div class="extras-body">
+          <div class="extras-title">Charlie Chaplin: The Kid (1921)</div>
+          <div class="extras-meta"><span class="extras-badge badge-free">FREE</span><span class="extras-badge badge-hd">HD</span><span class="extras-badge badge-genre">Comedy / Classic</span></div>
+          <div class="extras-desc">Chaplin's first feature-length film about a tramp who raises an abandoned child. A comedy masterpiece.</div>
+          <div class="extras-footer"><a class="watch-btn" href="https://www.youtube.com/watch?v=g_h5PuMIBDI" target="_blank" rel="noopener">▶ Watch free</a></div>
+          <div class="contributed-by">Shared by @chaplin_lover</div>
+        </div>
+      </div>
+
+      <div class="extras-card">
+        <div class="extras-thumb">🌴</div>
+        <div class="extras-body">
+          <div class="extras-title">Kantara (behind-the-scenes)</div>
+          <div class="extras-meta"><span class="extras-badge badge-free">FREE</span><span class="extras-badge badge-hd">HD</span><span class="extras-badge badge-sub">Subtitles</span><span class="extras-badge badge-genre">Action / Drama</span></div>
+          <div class="extras-desc">Watch behind-the-scenes features and official promotional content for the critically acclaimed Kantara.</div>
+          <div class="extras-footer"><a class="watch-btn" href="https://www.youtube.com/watch?v=nwjEm8qTQC4" target="_blank" rel="noopener">▶ Watch free</a></div>
+          <div class="contributed-by">Shared by @tollywood_hub</div>
+        </div>
+      </div>
+
+      <div class="extras-card">
+        <div class="extras-thumb">🌴</div>
+        <div class="extras-body">
+          <div class="extras-title">Vikram Vedha (Tamil - free preview)</div>
+          <div class="extras-meta"><span class="extras-badge badge-free">FREE</span><span class="extras-badge badge-hd">HD</span><span class="extras-badge badge-sub">Subtitles</span><span class="extras-badge badge-genre">Thriller / Action</span></div>
+          <div class="extras-desc">Official clips and extended trailer of the acclaimed Tamil neo-noir action thriller Vikram Vedha.</div>
+          <div class="extras-footer"><a class="watch-btn" href="https://www.youtube.com/watch?v=Y5GnPEGbxNI" target="_blank" rel="noopener">▶ Watch free</a></div>
+          <div class="contributed-by">Shared by @kollywood_fan</div>
+        </div>
+      </div>
+
+      <div class="extras-card">
+        <div class="extras-thumb">📽</div>
+        <div class="extras-body">
+          <div class="extras-title">The Last Mountain (Free Doc)</div>
+          <div class="extras-meta"><span class="extras-badge badge-free">FREE</span><span class="extras-badge badge-hd">HD</span><span class="extras-badge badge-genre">Environment</span></div>
+          <div class="extras-desc">An award-winning documentary about the fight to preserve mountains and clean energy in America.</div>
+          <div class="extras-footer"><a class="watch-btn" href="https://www.youtube.com/watch?v=WYhkNpgxm-w" target="_blank" rel="noopener">▶ Watch free</a></div>
+          <div class="contributed-by">Shared by @doc_lover</div>
+        </div>
+      </div>
+
+      <div class="extras-card">
+        <div class="extras-thumb">📽</div>
+        <div class="extras-body">
+          <div class="extras-title">Hubble: Eyes of God</div>
+          <div class="extras-meta"><span class="extras-badge badge-free">FREE</span><span class="extras-badge badge-hd">HD</span><span class="extras-badge badge-genre">Space / Science</span></div>
+          <div class="extras-desc">A stunning visual journey through the universe using images from the Hubble Space Telescope.</div>
+          <div class="extras-footer"><a class="watch-btn" href="https://www.youtube.com/watch?v=nHMtp4UzGLM" target="_blank" rel="noopener">▶ Watch free</a></div>
+          <div class="contributed-by">Shared by @cosmos_watcher</div>
+        </div>
+      </div>
+
+      <div class="extras-card">
+        <div class="extras-thumb">📺</div>
+        <div class="extras-body">
+          <div class="extras-title">Crash Course (PBS – Season 1)</div>
+          <div class="extras-meta"><span class="extras-badge badge-free">FREE</span><span class="extras-badge badge-hd">HD</span><span class="extras-badge badge-genre">Educational</span></div>
+          <div class="extras-desc">Free educational series on YouTube covering history, science, literature, and more.</div>
+          <div class="extras-footer"><a class="watch-btn" href="https://www.youtube.com/playlist?list=PLTBqohhFNBE8XkPqoQqTbTjBGqMnzB3c1" target="_blank" rel="noopener">▶ Watch free</a></div>
+          <div class="contributed-by">Shared by @edu_stream</div>
+        </div>
+      </div>
+
+      <div class="extras-card">
+        <div class="extras-thumb">📺</div>
+        <div class="extras-body">
+          <div class="extras-title">The Defiant Ones (YouTube)</div>
+          <div class="extras-meta"><span class="extras-badge badge-free">FREE</span><span class="extras-badge badge-hd">HD</span><span class="extras-badge badge-sub">Subtitles</span><span class="extras-badge badge-genre">Music / Documentary</span></div>
+          <div class="extras-desc">HBO's acclaimed 4-part documentary series about music producers Dr. Dre and Jimmy Iovine.</div>
+          <div class="extras-footer"><a class="watch-btn" href="https://www.youtube.com/watch?v=iOW-SzW8bkY" target="_blank" rel="noopener">▶ Watch free</a></div>
+          <div class="contributed-by">Shared by @music_docs</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="no-results" id="no-results">No results found. Try a different search term.</div>
+</main>
+
+<footer>
+  CineLinks &nbsp;|&nbsp; A community directory. We do not host any content. &nbsp;|&nbsp;
+  <a href="mailto:contact@cinelinks.example.com">Report an issue / Request removal</a>
+</footer>
+
+<script>
+let activeTab = 'all';
+
+function setTab(tab) {
+  activeTab = tab;
+  document.querySelectorAll('.filter-btn').forEach((b,i) => {
+    const tabs = ['all','bollywood','hollywood','south','webseries','hindi-dubbed','extras'];
+    b.classList.toggle('active', tabs[i] === tab);
+  });
+  filterAll();
+}
+
+function filterAll() {
+  const q = document.getElementById('search-input').value.toLowerCase().trim();
+  let anyVisible = false;
+  document.querySelectorAll('.section[data-cat]').forEach(sec => {
+    const cat = sec.dataset.cat;
+    const showCat = activeTab === 'all' || activeTab === cat;
+    if (!showCat) { sec.style.display = 'none'; return; }
+    if (!q) { sec.style.display = ''; anyVisible = true; return; }
+    // search within titles
+    const cards = sec.querySelectorAll('.movie-card, .extras-card');
+    let secMatch = false;
+    cards.forEach(card => {
+      const titleEl = card.querySelector('.card-title, .extras-title');
+      const text = titleEl ? titleEl.textContent.toLowerCase() : '';
+      const match = text.includes(q);
+      card.style.display = match ? '' : 'none';
+      if (match) secMatch = true;
+    });
+    sec.style.display = secMatch ? '' : 'none';
+    if (secMatch) anyVisible = true;
+  });
+  document.getElementById('no-results').classList.toggle('visible', !anyVisible);
+}
+</script>
+</body>
+</html>
